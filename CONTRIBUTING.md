@@ -8,7 +8,7 @@ A main-list paper must study a diffusion language model or a multimodal diffusio
 
 Generic model releases, acceleration, general uncertainty estimation without a substantive hallucination study, style/safety steering, and image-only diffusion are out of scope. A visual contrastive decoder for an autoregressive VLM does not become diffusion-language-model research merely because it uses image diffusion as a perturbation.
 
-General hallucination benchmarks belong in `benchmark`, separate from the main count. Keep this section selective: include references that help interpret the listed studies.
+General hallucination benchmarks without a diffusion-model research contribution are excluded. A benchmark paper qualifies only when it directly studies hallucinations in diffusion language or vision-language models.
 
 ## Add or update a paper
 
@@ -32,7 +32,7 @@ Python 3.10 or newer is sufficient; no third-party package is required. CI runs 
 | `id`, `short_name` | Stable lowercase hyphenated ID; readable method name or short title. |
 | `title`, `authors` | Exact paper title and ordered authors; prefer `Family, Given` for BibTeX. Keep anonymous authors anonymous. |
 | `date`, `date_type` | First arXiv submission date with `arxiv_submitted`; otherwise official publication date with `proceedings_published`. Preserve `YYYY-MM` when only a month is available. Use `null` and `unknown` if not verified. Do not infer a date from an arXiv identifier. |
-| `group` | One of `text-detection`, `text-mitigation`, `text-analysis`, `multimodal`, `benchmark`. |
+| `group` | One of `text-detection`, `text-mitigation`, `text-analysis`, `multimodal`. |
 | `tasks` | One or more task tags from `TASKS` in `scripts/catalog.py`; no duplicates. |
 | `summary_en` | One or two sentences for the English README describing the specific hallucination contribution. |
 | `summary_zh`, `method_zh`, `caveat_zh` | Brief Chinese contribution, mechanism, and reading caveat for the companion notes. |

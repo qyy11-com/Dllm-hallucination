@@ -2,15 +2,15 @@
 
 A curated reading list on **hallucination detection, mitigation, and evaluation in diffusion language models**, including multimodal diffusion vision-language models. Start with **[TraceDet](https://arxiv.org/abs/2510.01274)**, then follow the task-oriented sections below.
 
-**Last literature review: 2026-12-10 · 24 directly relevant papers · 5 evaluation references**
+**Last literature review: 2026-12-10 · 24 directly relevant papers**
 
-[Text detection](#text-detection) · [Text mitigation](#text-mitigation) · [Analysis & evaluation](#text-analysis) · [Multimodal](#multimodal) · [Evaluation references](#benchmark) · [Search record](docs/SEARCH_LOG.md) · [Contributing](CONTRIBUTING.md)
+[Text detection](#text-detection) · [Text mitigation](#text-mitigation) · [Analysis & evaluation](#text-analysis) · [Multimodal](#multimodal) · [Search record](docs/SEARCH_LOG.md) · [Contributing](CONTRIBUTING.md)
 
 ## Scope
 
 The main list requires both **a diffusion language or vision-language model** and **substantive analysis, detection, or mitigation of factual/grounding hallucinations**. Studies of unsupported claims, source faithfulness, or fabricated justifications are included when this connection is explicit. Cross-paradigm papers qualify when they actually evaluate diffusion models.
 
-Generic foundation-model releases, inference acceleration, style/safety steering, and image-only diffusion hallucinations are outside the main list. Using image diffusion to perturb an autoregressive VLM's input is not sufficient for inclusion. General hallucination benchmarks are listed separately and are not counted as diffusion-specific research.
+Generic foundation-model releases, inference acceleration, style/safety steering, and image-only diffusion hallucinations are outside the list. Using image diffusion to perturb an autoregressive VLM's input is not sufficient for inclusion. General hallucination benchmarks without a diffusion-model research contribution are excluded.
 
 This is a source-checked living bibliography, not a claim of exhaustive coverage. Unresolved leads are recorded in the [search log](docs/SEARCH_LOG.md#pending-verification) rather than treated as confirmed papers. Dates follow the source's submission/publication metadata; month-only dates are preserved. A missing code link means **not verified**, not necessarily unavailable. Code links identify author-associated resources; experiments have not been reproduced here.
 
@@ -74,20 +74,6 @@ These are suggested reading routes, not a citation graph or performance ranking.
 | 2026-11-03 | [VIGOR: Visual Gain Ordering for Hallucination Mitigation in Multimodal Discrete Diffusion Language Models](https://arxiv.org/abs/2611.05066) | [NeurIPS 2026](https://arxiv.org/abs/2611.05066) (accepted) | Reorders unmasking using counterfactual visual evidence from image-conditioned and visual-ablation passes.<br>[Code](https://github.com/THU-BPM/Vigor) · [Notes](docs/NOTES.zh-CN.md#vigor) |
 | 2026-11-23 | [Look Before You Commit: Visual-Evidence-Guided Decoding for Multimodal Diffusion Language Models](https://arxiv.org/abs/2611.31677) | Preprint | Uses evidence-adjusted candidate scores and dual commitment gates to address confident predictions unsupported by the image.<br>[Notes](docs/NOTES.zh-CN.md#cd-apc) |
 | 2026-12-02 | [Additive write-time verification corrects early-committed visual errors](https://arxiv.org/abs/2612.04227) | Preprint | Combines external verification with commit-time predictions to correct visual claims before errors propagate; evaluates diffusion and AR models.<br>[Notes](docs/NOTES.zh-CN.md#write-time-verification) |
-
-<a id="benchmark"></a>
-
-## General hallucination and factuality evaluation references (5)
-
-These references concern hallucination or factual reliability, but are **not diffusion-specific contributions**.
-
-| Source date | Paper | Publication | Contribution / resources |
-| --- | --- | --- | --- |
-| 2018-09-06 | [Object Hallucination in Image Captioning](https://arxiv.org/abs/1809.02156) | [EMNLP 2018](https://aclanthology.org/D18-1437/) (published) | Caption-level and object-instance-level evaluation of hallucinated objects in image descriptions.<br>[Notes](docs/NOTES.zh-CN.md#chair) |
-| 2021-09-08 | [TruthfulQA: Measuring How Models Mimic Human Falsehoods](https://arxiv.org/abs/2109.07958) | [ACL 2022](https://aclanthology.org/2022.acl-long.229/) (published) | Evaluates whether language models reproduce common false beliefs; used as a factual-reliability evaluation reference.<br>[Notes](docs/NOTES.zh-CN.md#truthfulqa) |
-| 2023-05-17 | [Evaluating Object Hallucination in Large Vision-Language Models](https://arxiv.org/abs/2305.10355) | [EMNLP 2023](https://aclanthology.org/2023.emnlp-main.20/) (published) | Object-existence questions for evaluating visual object hallucinations under different negative-sampling settings.<br>[Notes](docs/NOTES.zh-CN.md#pope) |
-| 2023-10-23 | [HallusionBench: An Advanced Diagnostic Suite for Entangled Language Hallucination and Visual Illusion in Large Vision-Language Models](https://arxiv.org/abs/2310.14566) | [CVPR 2024](https://openaccess.thecvf.com/content/CVPR2024/papers/Guan_HallusionBench_An_Advanced_Diagnostic_Suite_for_Entangled_Language_Hallucination_and_CVPR_2024_paper.pdf) (published) | A diagnostic benchmark for language hallucination and visual illusion in image-context reasoning.<br>[Notes](docs/NOTES.zh-CN.md#hallusionbench) |
-| 2023-12-31 | [RAGTruth: A Hallucination Corpus for Developing Trustworthy Retrieval-Augmented Language Models](https://arxiv.org/abs/2401.00396) | [ACL 2024](https://aclanthology.org/2024.acl-long.585/) (published) | A corpus for analyzing hallucinations, including span-level annotations, in retrieval-augmented generation.<br>[Notes](docs/NOTES.zh-CN.md#ragtruth) |
 
 ## Maintaining the list
 

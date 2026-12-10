@@ -2,7 +2,9 @@
 
 ## Review: 2026-12-10
 
-The initial review starts from [TraceDet](https://arxiv.org/abs/2510.01274) and follows diffusion-language-model hallucination detection, mitigation, faithfulness analysis, and multimodal grounding. The main list contains 24 directly relevant papers; five general evaluation references are separate. One included anonymous manuscript has readable primary-source content but incomplete bibliographic metadata, explicitly marked in the catalog.
+The initial review starts from [TraceDet](https://arxiv.org/abs/2510.01274) and follows diffusion-language-model hallucination detection, mitigation, faithfulness analysis, and multimodal grounding. The catalog contains 24 directly relevant papers. One included anonymous manuscript has readable primary-source content but incomplete bibliographic metadata, explicitly marked in the catalog.
+
+Scope refinement on 2026-12-10: general hallucination evaluation references were removed from the catalog and all exports. Entries must directly contribute to hallucination research on diffusion language or vision-language models.
 
 This is a manually screened bibliography, not an exhaustive database export or a guarantee that every existing paper has been found. Search coverage depends on indexing and access to primary sources. No experiments were reproduced.
 

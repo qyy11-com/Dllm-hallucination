@@ -4,7 +4,6 @@ import csv
 import io
 import json
 import re
-from collections import Counter
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
@@ -15,7 +14,6 @@ GROUPS = {
     'text-mitigation': 'Text-only hallucination mitigation',
     'text-analysis': 'Hallucination analysis and faithfulness evaluation',
     'multimodal': 'Multimodal diffusion hallucinations',
-    'benchmark': 'General hallucination and factuality evaluation references',
 }
 STATUS = {
     'published': 'Published', 'accepted': 'Accepted', 'preprint': 'Preprint',
@@ -106,8 +104,6 @@ def render_tables(papers):
     for group, title in GROUPS.items():
         entries = [p for p in papers if p['group'] == group]
         lines += [f'<a id="{group}"></a>', '', f'## {title} ({len(entries)})', '']
-        if group == 'benchmark':
-            lines += ['These references concern hallucination or factual reliability, but are **not diffusion-specific contributions**.', '']
         lines += ['| Source date | Paper | Publication | Contribution / resources |',
                   '| --- | --- | --- | --- |']
         for p in entries:
@@ -163,10 +159,9 @@ def render_notes(papers, reviewed):
 
 def artifacts(data):
     papers = ordered(data['papers'])
-    counts = Counter(p['group'] for p in papers)
     readme = (ROOT / 'templates/README.md').read_text(encoding='utf-8')
-    for key, value in {'DATE': data['last_reviewed'], 'CORE_COUNT': len(papers) - counts['benchmark'],
-                       'BENCHMARK_COUNT': counts['benchmark'], 'TABLES': render_tables(papers)}.items():
+    for key, value in {'DATE': data['last_reviewed'], 'CORE_COUNT': len(papers),
+                       'TABLES': render_tables(papers)}.items():
         readme = readme.replace('{{' + key + '}}', str(value))
     require(not re.search(r'\{\{[A-Z_]+\}\}', readme), 'Unresolved template marker')
     require(not re.search(r'[\u4e00-\u9fff]', readme), 'README must remain English')
