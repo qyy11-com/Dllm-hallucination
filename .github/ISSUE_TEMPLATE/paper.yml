@@ -1,0 +1,29 @@
+name: Suggest a paper or correction
+description: Add hallucination research on diffusion language models, or correct an existing entry.
+title: "[Paper] "
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Paper title
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Primary paper URL
+      description: arXiv, official proceedings, OpenReview, or an author-hosted manuscript.
+    validations:
+      required: true
+  - type: textarea
+    id: relevance
+    attributes:
+      label: Hallucination contribution or correction
+      description: Identify the diffusion model and hallucination experiment, or explain the correction with its source.
+    validations:
+      required: true
+  - type: textarea
+    id: resources
+    attributes:
+      label: Optional publication and code sources
+      description: Link evidence for the venue/track and author-associated code. Leave unknown details blank.

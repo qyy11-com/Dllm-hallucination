@@ -1,0 +1,1045 @@
+{
+  "schema_version": 1,
+  "last_reviewed": "2026-12-10",
+  "papers": [
+    {
+      "id": "tracedet",
+      "short_name": "TraceDet",
+      "title": "TraceDet: Hallucination Detection from the Decoding Trace of Diffusion Large Language Models",
+      "authors": [
+        "Chang, Shenxu",
+        "Yu, Junchi",
+        "Wang, Weixing",
+        "Chen, Yongqiang",
+        "Yu, Jialin",
+        "Torr, Philip",
+        "Gu, Jindong"
+      ],
+      "date": "2025-09-30",
+      "date_type": "arxiv_submitted",
+      "group": "text-detection",
+      "tasks": [
+        "detection"
+      ],
+      "summary_zh": "把去噪过程视为 action trace，学习选择最有助于识别幻觉的子轨迹。",
+      "method_zh": "基于跨步骤 token 熵训练子轨迹选择器与预测器；是本仓库的阅读起点。",
+      "caveat_zh": "需要轨迹访问与检测器训练；检测分数本身不会修复答案。",
+      "arxiv_id": "2510.01274",
+      "paper_url": "https://arxiv.org/abs/2510.01274",
+      "publication_status": "published",
+      "venue": "ICLR 2026",
+      "venue_url": "https://openreview.net/forum?id=4puxTouUSV",
+      "code_url": "https://github.com/chang-sx/TraceDet",
+      "project_url": null,
+      "code_status": "author_link",
+      "sources": [
+        "https://arxiv.org/abs/2510.01274",
+        "https://github.com/chang-sx/TraceDet",
+        "https://openreview.net/forum?id=4puxTouUSV"
+      ],
+      "checked": "2026-12-10",
+      "summary_en": "Learns informative sub-traces of token entropy across denoising steps to detect hallucinated responses."
+    },
+    {
+      "id": "tdgnet",
+      "short_name": "TDGNet",
+      "title": "TDGNet: Hallucination Detection in Diffusion Language Models via Temporal Dynamic Graphs",
+      "authors": [
+        "Hemmat, Arshia",
+        "Torr, Philip",
+        "Chen, Yongqiang",
+        "Yu, Junchi"
+      ],
+      "date": "2026-02-08",
+      "date_type": "arxiv_submitted",
+      "group": "text-detection",
+      "tasks": [
+        "detection"
+      ],
+      "summary_zh": "将逐步变化的 token 注意力关系建模为时间动态图，聚合轨迹中的事实性线索。",
+      "method_zh": "稀疏化注意力图、更新 token 记忆，再用时间注意力汇总；需训练图检测器。",
+      "caveat_zh": "初版 arXiv 与正式会议版的实验范围不同；比较结果时应使用同一版本。",
+      "arxiv_id": "2602.08048",
+      "paper_url": "https://arxiv.org/abs/2602.08048",
+      "publication_status": "published",
+      "venue": "EMNLP 2026",
+      "venue_url": "https://aclanthology.org/2026.emnlp-main.2479/",
+      "code_url": null,
+      "project_url": null,
+      "code_status": "not_verified",
+      "sources": [
+        "https://arxiv.org/abs/2602.08048",
+        "https://aclanthology.org/2026.emnlp-main.2479/"
+      ],
+      "checked": "2026-12-10",
+      "summary_en": "Models evolving token-attention graphs and temporal memories to aggregate hallucination evidence across denoising."
+    },
+    {
+      "id": "dynhd",
+      "short_name": "DynHD",
+      "title": "DynHD: Hallucination Detection for Diffusion Large Language Models via Denoising Dynamics Deviation Learning",
+      "authors": [
+        "Qian, Yanyu",
+        "Tan, Yue",
+        "Liu, Yixin",
+        "Yu, Wang",
+        "Pan, Shirui"
+      ],
+      "date": "2026-03-17",
+      "date_type": "arxiv_submitted",
+      "group": "text-detection",
+      "tasks": [
+        "detection"
+      ],
+      "summary_zh": "过滤低信息量 token，学习参考去噪轨迹，用实际不确定性轨迹的偏离检测幻觉。",
+      "method_zh": "把语义相关证据构建与去噪动态偏差学习结合，覆盖 token 与时间两个维度。",
+      "caveat_zh": "需要学习参考证据与检测器；应报告跨数据集迁移和轨迹采集成本。",
+      "arxiv_id": "2603.16459",
+      "paper_url": "https://arxiv.org/abs/2603.16459",
+      "publication_status": "published",
+      "venue": "Findings of EMNLP 2026",
+      "venue_url": "https://aclanthology.org/2026.findings-emnlp.368/",
+      "code_url": "https://github.com/qyy11-com/DynHD",
+      "project_url": null,
+      "code_status": "author_link",
+      "sources": [
+        "https://arxiv.org/abs/2603.16459",
+        "https://aclanthology.org/2026.findings-emnlp.368/"
+      ],
+      "checked": "2026-12-10",
+      "summary_en": "Builds semantic-aware uncertainty evidence and detects deviations from learned reference denoising dynamics."
+    },
+    {
+      "id": "hive",
+      "short_name": "HIVE",
+      "title": "HIVE: Hidden-Evidence Verification for Hallucination Detection in Diffusion Large Language Models",
+      "authors": [
+        "Zhao, Guoshenghui",
+        "Yu, Tan",
+        "Zhao, Weijie"
+      ],
+      "date": "2026-04-28",
+      "date_type": "arxiv_submitted",
+      "group": "text-detection",
+      "tasks": [
+        "detection",
+        "verification"
+      ],
+      "summary_zh": "选择去噪步骤与网络层中的隐藏证据，以连续前缀向验证语言模型提供轨迹信息。",
+      "method_zh": "压缩隐藏状态并学习证据选择；验证器输出幻觉分数及结构化诊断。",
+      "caveat_zh": "需额外验证器及训练；诊断文本不等于外部事实证据，版本间摘要和作者顺序有变化。",
+      "arxiv_id": "2604.26139",
+      "paper_url": "https://arxiv.org/abs/2604.26139",
+      "publication_status": "preprint",
+      "venue": null,
+      "venue_url": null,
+      "code_url": null,
+      "project_url": null,
+      "code_status": "not_verified",
+      "sources": [
+        "https://arxiv.org/abs/2604.26139"
+      ],
+      "checked": "2026-12-10",
+      "summary_en": "Selects step-layer hidden evidence and conditions a verifier through continuous prefixes to score and diagnose hallucinations."
+    },
+    {
+      "id": "tre",
+      "short_name": "TRE",
+      "title": "TRE: Training-Free Hallucination Detection for Diffusion Language Models",
+      "authors": [
+        "Weng, Pengcheng",
+        "Qian, Yanyu",
+        "Tan, Yue",
+        "Liu, Yixin"
+      ],
+      "date": "2026-06-29",
+      "date_type": "arxiv_submitted",
+      "group": "text-detection",
+      "tasks": [
+        "detection"
+      ],
+      "summary_zh": "仅使用一次生成中正在解除 mask 的 token 熵，以后期权重汇总为幻觉风险。",
+      "method_zh": "Temporal-weighted Revealing Entropy：无参数、无需检测器训练或重复采样。",
+      "caveat_zh": "免训练仍需读取逐步分布；权重与评测协议的泛化需要单独检查。日期按来源标注，不从 arXiv 编号推算。 会议归属依据作者的出版物列表，尚未以正式会议录复核；按作者报告的录用状态记录。",
+      "arxiv_id": "2607.22661",
+      "paper_url": "https://arxiv.org/abs/2607.22661",
+      "publication_status": "accepted",
+      "venue": "EACL 2027 (author-reported)",
+      "venue_url": "https://yixinliu233.github.io/publications/",
+      "code_url": null,
+      "project_url": null,
+      "code_status": "not_verified",
+      "sources": [
+        "https://arxiv.org/abs/2607.22661",
+        "https://www.preprints.org/manuscript/202606.2166",
+        "https://yixinliu233.github.io/publications/"
+      ],
+      "checked": "2026-12-10",
+      "summary_en": "A parameter-free, single-run detector that aggregates the entropy of newly revealed tokens with greater weight on later steps."
+    },
+    {
+      "id": "demts",
+      "short_name": "DeMTS",
+      "title": "DeMTS: Denoising Trajectories as Multivariate Time Series for Hallucination Detection in Diffusion Language Models",
+      "authors": [
+        "Zhang, Xin",
+        "Wang, Yili",
+        "Tan, Yue",
+        "He, Xin",
+        "Qian, Yanyu",
+        "Liu, Yixin",
+        "Chang, Yi",
+        "Pan, Shirui",
+        "Wang, Xin"
+      ],
+      "date": "2026-07-24",
+      "date_type": "arxiv_submitted",
+      "group": "text-detection",
+      "tasks": [
+        "detection"
+      ],
+      "summary_zh": "保留 token × 去噪步骤的二维结构，将轨迹转换为潜变量上的多元时间序列。",
+      "method_zh": "轨迹保持的 token-to-variable 分配配合动态变量关系与时间编码，训练幻觉预测器。",
+      "caveat_zh": "学习到的变量不是天然固定的语义实体；日期按来源标注，不从 arXiv 编号推算。 会议归属依据作者的出版物列表，尚未以正式会议录复核；按作者报告的录用状态记录。",
+      "arxiv_id": "2608.14632",
+      "paper_url": "https://arxiv.org/abs/2608.14632",
+      "publication_status": "accepted",
+      "venue": "AAAI 2027 (author-reported)",
+      "venue_url": "https://yixinliu233.github.io/publications/",
+      "code_url": null,
+      "project_url": null,
+      "code_status": "not_verified",
+      "sources": [
+        "https://arxiv.org/abs/2608.14632",
+        "https://www.preprints.org/manuscript/202608.0350",
+        "https://yixinliu233.github.io/publications/"
+      ],
+      "checked": "2026-12-10",
+      "summary_en": "Preserves token-step uncertainty structure through latent-variable assignment and multivariate temporal modeling."
+    },
+    {
+      "id": "oscar",
+      "short_name": "OSCAR",
+      "title": "OSCAR: Orchestrated Self-verification and Cross-path Refinement",
+      "authors": [
+        "Shah, Yash",
+        "Chakraborty, Abhijit",
+        "Devulapally, Naresh Kumar",
+        "Lokhande, Vishnu",
+        "Gupta, Vivek"
+      ],
+      "date": "2026-04-02",
+      "date_type": "arxiv_submitted",
+      "group": "text-mitigation",
+      "tasks": [
+        "detection",
+        "mitigation",
+        "retrieval"
+      ],
+      "summary_zh": "利用不同揭示顺序的多条去噪链定位不可靠位置，再结合检索证据进行定向重掩码。",
+      "method_zh": "跨链 Shannon 熵与 commitment uncertainty localization；推理时自验证和跨路径修正。",
+      "caveat_zh": "免训练不代表单次生成或无需外部知识；成本包含多链采样与检索。",
+      "arxiv_id": "2604.01624",
+      "paper_url": "https://arxiv.org/abs/2604.01624",
+      "publication_status": "preprint",
+      "venue": null,
+      "venue_url": null,
+      "code_url": "https://github.com/coral-lab-asu/Oscar-DLLM-Hallucination-Reduction",
+      "project_url": null,
+      "code_status": "author_link",
+      "sources": [
+        "https://arxiv.org/abs/2604.01624",
+        "https://github.com/coral-lab-asu/Oscar-DLLM-Hallucination-Reduction"
+      ],
+      "checked": "2026-12-10",
+      "summary_en": "Localizes uncertain commitments across multiple denoising chains, then uses retrieved evidence for targeted remasking."
+    },
+    {
+      "id": "tracesteer",
+      "short_name": "TRACESTEER",
+      "title": "TRACESTEER: Trace Driven Activation Steering for Hallucination Mitigation in Diffusion Language Models",
+      "authors": [
+        "Zhang, Xin",
+        "Wang, Yili",
+        "Tan, Yue",
+        "He, Xin",
+        "Miao, Rui",
+        "Liu, Yixin",
+        "Chang, Yi",
+        "Wang, Xin"
+      ],
+      "date": "2026-10-13",
+      "date_type": "arxiv_submitted",
+      "group": "text-mitigation",
+      "tasks": [
+        "mitigation",
+        "steering"
+      ],
+      "summary_zh": "把此前去噪预测作为反馈，同时调整激活引导方向与强度，以改善事实可靠性。",
+      "method_zh": "DF-Steering 构造随步骤变化的向量，TS-Gate 用不确定性和时间控制干预幅度。",
+      "caveat_zh": "冻结主干但需要事实监督学习引导模块，不能标为完全免训练。",
+      "arxiv_id": "2610.18173",
+      "paper_url": "https://arxiv.org/abs/2610.18173",
+      "publication_status": "preprint",
+      "venue": null,
+      "venue_url": null,
+      "code_url": null,
+      "project_url": null,
+      "code_status": "not_verified",
+      "sources": [
+        "https://arxiv.org/abs/2610.18173"
+      ],
+      "checked": "2026-12-10",
+      "summary_en": "Learns adaptive activation steering directions and strengths from preceding denoising predictions to improve factual reliability."
+    },
+    {
+      "id": "retrace",
+      "short_name": "ReTrace",
+      "title": "Not All Errors Are Final: Hallucination Mitigation as Trajectory Search in Diffusion Language Models",
+      "authors": [
+        "Xiang, Sike",
+        "Zhu, Yuqicheng",
+        "Sun, Bohang",
+        "Atapour-Abarghouei, Amir",
+        "Yu, Jialin"
+      ],
+      "date": "2026-12-08",
+      "date_type": "arxiv_submitted",
+      "group": "text-mitigation",
+      "tasks": [
+        "mitigation",
+        "trajectory-search"
+      ],
+      "summary_zh": "使用上一条轨迹的后期风险证据，在后续生成的早期进行选择性轨迹搜索与修复。",
+      "method_zh": "不更新主干、不在推理时使用金答案或外部知识；使用 Learn Then Test 校准搜索策略。",
+      "caveat_zh": "不访问外部知识不等于不需要校准数据；还需报告错误修复、正确答案损伤与额外采样成本。",
+      "arxiv_id": "2612.13589",
+      "paper_url": "https://arxiv.org/abs/2612.13589",
+      "publication_status": "preprint",
+      "venue": null,
+      "venue_url": null,
+      "code_url": null,
+      "project_url": null,
+      "code_status": "not_verified",
+      "sources": [
+        "https://arxiv.org/abs/2612.13589",
+        "https://arxiv.org/html/2612.13589v1"
+      ],
+      "checked": "2026-12-10",
+      "summary_en": "Uses late evidence from previous trajectories to guide early repairs in subsequent runs, with risk-calibrated trajectory search."
+    },
+    {
+      "id": "lost-in-diffusion",
+      "short_name": "Lost in Diffusion",
+      "title": "Lost in Diffusion: Uncovering Hallucination Patterns and Failure Modes in Diffusion Large Language Models",
+      "authors": [
+        "Guo, Zhengnan",
+        "Tan, Fei"
+      ],
+      "date": "2026-04-12",
+      "date_type": "arxiv_submitted",
+      "group": "text-analysis",
+      "tasks": [
+        "analysis",
+        "evaluation"
+      ],
+      "summary_zh": "受控比较扩散与自回归模型的幻觉，分析推理计算量及扩散特有失效模式。",
+      "method_zh": "关注提前终止、去噪不完整与上下文侵入，并比较不同解码顺序的计算扩展行为。",
+      "caveat_zh": "结论对应论文中的模型、匹配方式与任务，不能外推为所有扩散模型都更易幻觉。",
+      "arxiv_id": "2604.10556",
+      "paper_url": "https://arxiv.org/abs/2604.10556",
+      "publication_status": "published",
+      "venue": "Findings of ACL 2026",
+      "venue_url": "https://aclanthology.org/2026.findings-acl.882/",
+      "code_url": "https://github.com/ZeroLoss-Lab/Lost-in-Diffusion",
+      "project_url": null,
+      "code_status": "author_link",
+      "sources": [
+        "https://arxiv.org/abs/2604.10556",
+        "https://aclanthology.org/2026.findings-acl.882/"
+      ],
+      "checked": "2026-12-10",
+      "summary_en": "Compares hallucination patterns under controlled model comparisons and diagnoses diffusion-specific failure modes."
+    },
+    {
+      "id": "detectability-gap",
+      "short_name": "The Detectability Gap",
+      "title": "The Detectability Gap: Hidden Heterogeneity in Hallucination Detection Across Language Models",
+      "authors": [
+        "Darshan, Pranav",
+        "A, Pranav",
+        "T, Sravan Karthick",
+        "Moharir, Minal",
+        "Yamshchikov, Ivan P."
+      ],
+      "date": "2026-09-25",
+      "date_type": "arxiv_submitted",
+      "group": "text-analysis",
+      "tasks": [
+        "analysis",
+        "evaluation",
+        "detection"
+      ],
+      "summary_zh": "区分高一致但错误与低一致错误，揭示总体检测指标掩盖的可检测性差异。",
+      "method_zh": "同时研究 AR 与扩散模型，使用冻结分组和单轨迹检验分析一致性信号的边界。",
+      "caveat_zh": "分组与检测统计量可能耦合；摘要明确区分原始观察与更严格检验。Workshop 接收不等于主会接收。",
+      "arxiv_id": "2609.35860",
+      "paper_url": "https://arxiv.org/abs/2609.35860",
+      "publication_status": "accepted",
+      "venue": "GlobalSouthAI @ NeurIPS 2026 (workshop)",
+      "venue_url": "https://arxiv.org/abs/2609.35860",
+      "code_url": null,
+      "project_url": null,
+      "code_status": "not_verified",
+      "sources": [
+        "https://arxiv.org/abs/2609.35860"
+      ],
+      "checked": "2026-12-10",
+      "summary_en": "Studies consistently wrong versus variable wrong answers, including diffusion trajectories, to expose gaps hidden by aggregate detection scores."
+    },
+    {
+      "id": "table-faithfulness",
+      "short_name": "Table-to-Text Faithfulness",
+      "title": "A Diagnostic Study of Faithfulness in Diffusion Language Models for Table-to-Text Generation",
+      "authors": [
+        "Merimi, Zaynab",
+        "Marrakchi, Noussayba El",
+        "Satouf, Arthur"
+      ],
+      "date": "2026-10-21",
+      "date_type": "arxiv_submitted",
+      "group": "text-analysis",
+      "tasks": [
+        "analysis",
+        "evaluation",
+        "faithfulness"
+      ],
+      "summary_zh": "在 ToTTo 表格到文本任务中区分参考答案相似度与对输入表格的事实忠实性。",
+      "method_zh": "比较 MDLM、LLaDA、AR 基线及适配模型，分析局部实体替换等错误。",
+      "caveat_zh": "BLEU 或语义相似度提高不保证源表格忠实性提高；属于特定任务的诊断研究。",
+      "arxiv_id": "2610.29602",
+      "paper_url": "https://arxiv.org/abs/2610.29602",
+      "publication_status": "preprint",
+      "venue": null,
+      "venue_url": null,
+      "code_url": null,
+      "project_url": null,
+      "code_status": "not_verified",
+      "sources": [
+        "https://arxiv.org/abs/2610.29602"
+      ],
+      "checked": "2026-12-10",
+      "summary_en": "Diagnoses unsupported entity substitutions and separates source-table faithfulness from reference similarity in diffusion table-to-text generation."
+    },
+    {
+      "id": "visage",
+      "short_name": "VISAGE",
+      "title": "Seeing to Ground: Visual Attention for Hallucination-Resilient MDLLMs",
+      "authors": [
+        "Narnaware, Vishal",
+        "Gupta, Animesh",
+        "Zhai, Kevin",
+        "Wang, Zhenyi",
+        "Shah, Mubarak"
+      ],
+      "date": "2026-03-26",
+      "date_type": "arxiv_submitted",
+      "group": "multimodal",
+      "tasks": [
+        "mitigation",
+        "grounding"
+      ],
+      "summary_zh": "以视觉注意力的空间集中程度校准 token 排序，使提交决策更依赖局部图像证据。",
+      "method_zh": "使用跨注意力空间熵与注意力头定位共识进行免训练重排序。",
+      "caveat_zh": "需要读取注意力；注意力集中仅为 grounding 代理，不能视为事实真值。",
+      "arxiv_id": "2603.25711",
+      "paper_url": "https://arxiv.org/abs/2603.25711",
+      "publication_status": "published",
+      "venue": "ECCV 2026",
+      "venue_url": "https://animesh-007.github.io/VISAGE-ECCV26/",
+      "code_url": null,
+      "project_url": "https://animesh-007.github.io/VISAGE-ECCV26/",
+      "code_status": "not_verified",
+      "sources": [
+        "https://arxiv.org/abs/2603.25711",
+        "https://animesh-007.github.io/VISAGE-ECCV26/"
+      ],
+      "checked": "2026-12-10",
+      "summary_en": "Uses spatial visual-attention entropy and head consensus to rerank token commitments toward visually grounded predictions."
+    },
+    {
+      "id": "edar",
+      "short_name": "EDAR",
+      "title": "Fixing Semantic Blind Spots in Anchor Tokens of dMLLMs",
+      "authors": [
+        "Xu, Ruixuan",
+        "Xu, Jiexi",
+        "Zhao, Qiyan",
+        "Zhang, Xiaofeng"
+      ],
+      "date": "2026-07",
+      "date_type": "proceedings_published",
+      "group": "multimodal",
+      "tasks": [
+        "mitigation",
+        "grounding"
+      ],
+      "summary_zh": "分析语义锚点的注意力汇聚与 RoPE 距离衰减，缓解对部分视觉区域的忽视。",
+      "method_zh": "Extrinsic Distance-Aware Regularization 在注意力 key 空间施加距离感知的推理时修正。",
+      "caveat_zh": "网页摘要与会议 PDF 的模型范围表述不同；具体实验以正式 PDF 为准。",
+      "arxiv_id": null,
+      "paper_url": "https://aclanthology.org/2026.findings-acl.966/",
+      "publication_status": "published",
+      "venue": "Findings of ACL 2026",
+      "venue_url": "https://aclanthology.org/2026.findings-acl.966/",
+      "code_url": null,
+      "project_url": null,
+      "code_status": "not_verified",
+      "sources": [
+        "https://aclanthology.org/2026.findings-acl.966/"
+      ],
+      "checked": "2026-12-10",
+      "summary_en": "Mitigates visual hallucinations by addressing attention sinks and distance-related blind spots in semantic anchor tokens."
+    },
+    {
+      "id": "vgr",
+      "short_name": "VGR",
+      "title": "When Diffusion Language Models Hesitate: Detecting and Correcting Visual Hallucinations via Confidence Fluctuation",
+      "authors": [
+        "Song, Wenzheng",
+        "Chen, Pei",
+        "Tan, Yichen",
+        "Li, Zejian",
+        "Sun, Lingyun"
+      ],
+      "date": "2026-07",
+      "date_type": "proceedings_published",
+      "group": "multimodal",
+      "tasks": [
+        "detection",
+        "mitigation",
+        "grounding"
+      ],
+      "summary_zh": "从去噪时置信度波动定位不确定文本跨度，再重新提取视觉证据并原位重掩码。",
+      "method_zh": "Visual-Guided Refinement 将轨迹检测与视觉细节重访相结合，面向图像描述和视觉幻觉。",
+      "caveat_zh": "置信度波动是相关信号；修复还依赖视觉证据提取，需计入完整推理成本。",
+      "arxiv_id": null,
+      "paper_url": "https://proceedings.mlr.press/v306/song26d.html",
+      "publication_status": "published",
+      "venue": "ICML 2026",
+      "venue_url": "https://proceedings.mlr.press/v306/song26d.html",
+      "code_url": "https://github.com/SongWZ3214/VGR",
+      "project_url": null,
+      "code_status": "author_link",
+      "sources": [
+        "https://proceedings.mlr.press/v306/song26d.html"
+      ],
+      "checked": "2026-12-10",
+      "summary_en": "Detects uncertain spans through confidence fluctuations and corrects them by revisiting visual evidence and remasking in place."
+    },
+    {
+      "id": "wiener-filtering",
+      "short_name": "Wiener Representation Filtering",
+      "title": "Wiener Representation Filtering for VLM Hallucination Suppression",
+      "authors": [
+        "Ali, Ameen",
+        "Zoabi, Tamim",
+        "Brami, Lidor",
+        "Wolf, Lior"
+      ],
+      "date": "2026-08-08",
+      "date_type": "arxiv_submitted",
+      "group": "multimodal",
+      "tasks": [
+        "mitigation",
+        "representation-editing"
+      ],
+      "summary_zh": "利用正确与幻觉表征的协方差构造 Wiener 型滤波，抑制与幻觉相关的隐藏分量。",
+      "method_zh": "离线校准后把修正吸收进选定层权重；论文也报告离散扩散模型上的迁移实验。",
+      "caveat_zh": "主要实验包含 AR VLM，属于跨范式工作；无需梯度训练但需要配对校准数据。",
+      "arxiv_id": "2608.08167",
+      "paper_url": "https://arxiv.org/abs/2608.08167",
+      "publication_status": "preprint",
+      "venue": null,
+      "venue_url": null,
+      "code_url": null,
+      "project_url": null,
+      "code_status": "not_verified",
+      "sources": [
+        "https://arxiv.org/abs/2608.08167"
+      ],
+      "checked": "2026-12-10",
+      "summary_en": "Filters hallucination-associated representation components using offline covariance calibration; includes discrete-diffusion VLM evaluation."
+    },
+    {
+      "id": "reliability-dvlm",
+      "short_name": "Reliability Challenges",
+      "title": "Reliability Challenges in Diffusion Vision-Language Models",
+      "authors": [
+        "Atabuzzaman, Md.",
+        "Thomas, Chris"
+      ],
+      "date": "2026-09-01",
+      "date_type": "arxiv_submitted",
+      "group": "multimodal",
+      "tasks": [
+        "analysis",
+        "evaluation"
+      ],
+      "summary_zh": "系统比较扩散 VLM 的视觉幻觉、语言质量与偏差，分析解码步骤相关的可靠性信号。",
+      "method_zh": "覆盖六个扩散模型与 AR 基线；讨论二元回答倾向、选择题长度偏好及晚提交低置信 token。",
+      "caveat_zh": "偏差、流畅性与幻觉应分别报告；不同模型家族不应被合并成单一因果结论。",
+      "arxiv_id": "2609.01318",
+      "paper_url": "https://arxiv.org/abs/2609.01318",
+      "publication_status": "published",
+      "venue": "EMNLP 2026",
+      "venue_url": "https://aclanthology.org/2026.emnlp-main.2561/",
+      "code_url": null,
+      "project_url": null,
+      "code_status": "not_verified",
+      "sources": [
+        "https://arxiv.org/abs/2609.01318",
+        "https://aclanthology.org/2026.emnlp-main.2561/"
+      ],
+      "checked": "2026-12-10",
+      "summary_en": "Evaluates visual hallucination and reliability in diffusion VLMs, including answer biases and commit-step confidence signals."
+    },
+    {
+      "id": "uvc",
+      "short_name": "UVC",
+      "title": "Unmasking-Time Visual Calibration for Hallucination Mitigation in Multimodal Discrete Diffusion Language Models",
+      "authors": [
+        "Qin, Tian",
+        "Chen, Junzhe",
+        "Zhang, Tianshu",
+        "Wen, Lijie"
+      ],
+      "date": "2026-09-19",
+      "date_type": "proceedings_published",
+      "group": "multimodal",
+      "tasks": [
+        "mitigation",
+        "grounding"
+      ],
+      "summary_zh": "用原图与退化图的多粒度激活差异离线构造视觉校准信号，仅注入仍被 mask 的位置。",
+      "method_zh": "按 attention-head AUC 选择视觉信息充分的头，推理不增加额外图像对照前向。",
+      "caveat_zh": "免训练仍需离线配对样本与头筛选；低推理开销不应忽略校准成本。",
+      "arxiv_id": null,
+      "paper_url": "https://link.springer.com/chapter/10.1007/978-3-032-37422-6_19",
+      "publication_status": "published",
+      "venue": "ECCV 2026",
+      "venue_url": "https://link.springer.com/chapter/10.1007/978-3-032-37422-6_19",
+      "code_url": "https://github.com/THU-BPM/UVC",
+      "project_url": null,
+      "code_status": "author_link",
+      "sources": [
+        "https://link.springer.com/chapter/10.1007/978-3-032-37422-6_19"
+      ],
+      "checked": "2026-12-10",
+      "summary_en": "Injects offline visual calibration signals only at still-masked positions to reduce object hallucinations without extra inference passes."
+    },
+    {
+      "id": "dynahall",
+      "short_name": "DynaHall / PGS",
+      "title": "Before the Token Commits: Trajectory-Level Benchmarking of Visual Hallucinations in Diffusion VLMs",
+      "authors": [
+        "Wang, Yadong",
+        "Yue, Siping",
+        "Tian, Yu",
+        "Geng, Chuanxing",
+        "Chen, Xiang"
+      ],
+      "date": "2026-09-28",
+      "date_type": "arxiv_submitted",
+      "group": "multimodal",
+      "tasks": [
+        "benchmark",
+        "analysis",
+        "mitigation"
+      ],
+      "summary_zh": "以轨迹级协议评估对象、数量、属性和关系幻觉，区分尚未提交的答案倾向与最终输出。",
+      "method_zh": "提出 DynaHall 及 Pre-commitment Gradient Steering，在答案仍被 mask 的阶段干预。",
+      "caveat_zh": "中间状态测量需要白盒 logits；二元命题结果不能直接替代开放式描述评测。",
+      "arxiv_id": "2609.34772",
+      "paper_url": "https://arxiv.org/abs/2609.34772",
+      "publication_status": "preprint",
+      "venue": null,
+      "venue_url": null,
+      "code_url": null,
+      "project_url": null,
+      "code_status": "not_verified",
+      "sources": [
+        "https://arxiv.org/abs/2609.34772",
+        "https://arxiv.org/html/2609.34772v1"
+      ],
+      "checked": "2026-12-10",
+      "summary_en": "Benchmarks visual hallucinations before and after token commitment; proposes PGS to intervene in still-masked answer states."
+    },
+    {
+      "id": "steprefine",
+      "short_name": "StepRefine",
+      "title": "Rethinking in Spikes: Mitigating Hallucinations in MDLMs with Step-Aware Decoding",
+      "authors": [
+        "Xu, Zhongxing",
+        "Wang, Zhonghua",
+        "Qian, Zhe",
+        "Su, Shiyan",
+        "Hu, Ming",
+        "Zou, Xiaocheng",
+        "Feng, Wei",
+        "Lin, Mingquan",
+        "Zhou, Yuyin",
+        "Peng, Yifan",
+        "Rezatofighi, Hamid",
+        "Ge, Zongyuan"
+      ],
+      "date": "2026-10-14",
+      "date_type": "arxiv_submitted",
+      "group": "multimodal",
+      "tasks": [
+        "mitigation",
+        "analysis"
+      ],
+      "summary_zh": "检测去噪过程局部熵尖峰，在异常步骤暂缓离散提交并进行潜在表征细化。",
+      "method_zh": "以概率加权 embedding 保留候选语义，用分布稳定性控制器决定细化何时停止。",
+      "caveat_zh": "额外细化轮次应纳入成本；来源标注提交日早于 arXiv 编号月份，保留原始日期。",
+      "arxiv_id": "2611.12901",
+      "paper_url": "https://arxiv.org/abs/2611.12901",
+      "publication_status": "accepted",
+      "venue": "NeurIPS 2026",
+      "venue_url": "https://neurips.cc/virtual/2026/poster/153158",
+      "code_url": null,
+      "project_url": null,
+      "code_status": "not_verified",
+      "sources": [
+        "https://arxiv.org/abs/2611.12901",
+        "https://neurips.cc/Downloads/2026",
+        "https://arxiv.org/html/2611.12901v1",
+        "https://neurips.cc/virtual/2026/poster/153158"
+      ],
+      "checked": "2026-12-10",
+      "summary_en": "Detects entropy spikes and switches temporarily to continuous latent refinement before committing discrete tokens."
+    },
+    {
+      "id": "vigor",
+      "short_name": "VIGOR",
+      "title": "VIGOR: Visual Gain Ordering for Hallucination Mitigation in Multimodal Discrete Diffusion Language Models",
+      "authors": [
+        "Chen, Junzhe",
+        "Qin, Tian",
+        "Shi, Eugenie",
+        "Zhang, Tianshu",
+        "Ju, Qiang",
+        "Wen, Lijie"
+      ],
+      "date": "2026-11-03",
+      "date_type": "arxiv_submitted",
+      "group": "multimodal",
+      "tasks": [
+        "mitigation",
+        "grounding"
+      ],
+      "summary_zh": "以真实图像与视觉消融条件下的置信度差异调整解掩码顺序，延缓缺少视觉支持的提交。",
+      "method_zh": "免训练、即插即用的 Visual Gain Ordering，在 LLaDA-V 与 Lumina-DiMOO 上评测。",
+      "caveat_zh": "每步引入视觉消融前向；与仅重排或离线校准方法比较时应控制计算预算。",
+      "arxiv_id": "2611.05066",
+      "paper_url": "https://arxiv.org/abs/2611.05066",
+      "publication_status": "accepted",
+      "venue": "NeurIPS 2026",
+      "venue_url": "https://arxiv.org/abs/2611.05066",
+      "code_url": "https://github.com/THU-BPM/Vigor",
+      "project_url": null,
+      "code_status": "author_link",
+      "sources": [
+        "https://arxiv.org/abs/2611.05066"
+      ],
+      "checked": "2026-12-10",
+      "summary_en": "Reorders unmasking using counterfactual visual evidence from image-conditioned and visual-ablation passes."
+    },
+    {
+      "id": "cd-apc",
+      "short_name": "CD-APC",
+      "title": "Look Before You Commit: Visual-Evidence-Guided Decoding for Multimodal Diffusion Language Models",
+      "authors": [
+        "Hu, Tongxiao",
+        "Zhao, Yikai",
+        "Zhao, Qiyan",
+        "Yuan, Xiaosong",
+        "Chen, Xuhang",
+        "Cheng, Pengzhou",
+        "Zhang, Xiaofeng"
+      ],
+      "date": "2026-11-23",
+      "date_type": "arxiv_submitted",
+      "group": "multimodal",
+      "tasks": [
+        "mitigation",
+        "grounding"
+      ],
+      "summary_zh": "在基础模型支持的候选池中加入视觉证据评分，并通过双重门控决定是否提交 token。",
+      "method_zh": "结合模型可接受性、对比分布集中度与跨步难度窗口，研究高置信但缺乏图像依赖的提交。",
+      "caveat_zh": "置信度不能直接代表视觉证据；方法收益需连同额外消融前向与门控开销报告。",
+      "arxiv_id": "2611.31677",
+      "paper_url": "https://arxiv.org/abs/2611.31677",
+      "publication_status": "preprint",
+      "venue": null,
+      "venue_url": null,
+      "code_url": null,
+      "project_url": null,
+      "code_status": "not_verified",
+      "sources": [
+        "https://arxiv.org/abs/2611.31677"
+      ],
+      "checked": "2026-12-10",
+      "summary_en": "Uses evidence-adjusted candidate scores and dual commitment gates to address confident predictions unsupported by the image."
+    },
+    {
+      "id": "write-time-verification",
+      "short_name": "Write-time Verification",
+      "title": "Additive write-time verification corrects early-committed visual errors",
+      "authors": [
+        "He, Chenxi",
+        "Liò, Pietro"
+      ],
+      "date": "2026-12-02",
+      "date_type": "arxiv_submitted",
+      "group": "multimodal",
+      "tasks": [
+        "mitigation",
+        "verification"
+      ],
+      "summary_zh": "在可验证视觉声明刚形成时联合外部验证器与生成器分布，阻断错误向后续文本传播。",
+      "method_zh": "同时研究扩散与 AR 模型，将修复写回活跃生成状态，而不只修改已完成文本。",
+      "caveat_zh": "依赖外部验证器；比较时需控制工具质量、候选范围、额外计算与正确声明损伤。",
+      "arxiv_id": "2612.04227",
+      "paper_url": "https://arxiv.org/abs/2612.04227",
+      "publication_status": "preprint",
+      "venue": null,
+      "venue_url": null,
+      "code_url": null,
+      "project_url": null,
+      "code_status": "not_verified",
+      "sources": [
+        "https://arxiv.org/abs/2612.04227"
+      ],
+      "checked": "2026-12-10",
+      "summary_en": "Combines external verification with commit-time predictions to correct visual claims before errors propagate; evaluates diffusion and AR models."
+    },
+    {
+      "id": "pope",
+      "short_name": "POPE",
+      "title": "Evaluating Object Hallucination in Large Vision-Language Models",
+      "authors": [
+        "Li, Yifan",
+        "Du, Yifan",
+        "Zhou, Kun",
+        "Wang, Jinpeng",
+        "Zhao, Wayne Xin",
+        "Wen, Ji-Rong"
+      ],
+      "date": "2023-05-17",
+      "date_type": "arxiv_submitted",
+      "group": "benchmark",
+      "tasks": [
+        "benchmark"
+      ],
+      "summary_zh": "用对象存在性问题评估视觉语言模型的对象幻觉，包含不同负例采样方式。",
+      "method_zh": "可用于扩散 VLM 的最终输出评测，需报告具体数据集和采样子集。",
+      "caveat_zh": "二元回答偏差可能影响分数；不是专门的轨迹级扩散基准。",
+      "arxiv_id": "2305.10355",
+      "paper_url": "https://arxiv.org/abs/2305.10355",
+      "publication_status": "published",
+      "venue": "EMNLP 2023",
+      "venue_url": "https://aclanthology.org/2023.emnlp-main.20/",
+      "code_url": null,
+      "project_url": null,
+      "code_status": "not_verified",
+      "sources": [
+        "https://arxiv.org/abs/2305.10355",
+        "https://aclanthology.org/2023.emnlp-main.20/"
+      ],
+      "checked": "2026-12-10",
+      "summary_en": "Object-existence questions for evaluating visual object hallucinations under different negative-sampling settings."
+    },
+    {
+      "id": "chair",
+      "short_name": "CHAIR",
+      "title": "Object Hallucination in Image Captioning",
+      "authors": [
+        "Rohrbach, Anna",
+        "Hendricks, Lisa Anne",
+        "Burns, Kaylee",
+        "Darrell, Trevor",
+        "Saenko, Kate"
+      ],
+      "date": "2018-09-06",
+      "date_type": "arxiv_submitted",
+      "group": "benchmark",
+      "tasks": [
+        "benchmark"
+      ],
+      "summary_zh": "评估图像描述中对象幻觉的经典工作，提供句子级与实例级衡量视角。",
+      "method_zh": "常作为开放式描述幻觉指标，与 POPE 互补。",
+      "caveat_zh": "对象词表、同义词处理与标注覆盖会影响结果；不能覆盖所有属性和关系错误。",
+      "arxiv_id": "1809.02156",
+      "paper_url": "https://arxiv.org/abs/1809.02156",
+      "publication_status": "published",
+      "venue": "EMNLP 2018",
+      "venue_url": "https://aclanthology.org/D18-1437/",
+      "code_url": null,
+      "project_url": null,
+      "code_status": "not_verified",
+      "sources": [
+        "https://arxiv.org/abs/1809.02156",
+        "https://aclanthology.org/D18-1437/"
+      ],
+      "checked": "2026-12-10",
+      "summary_en": "Caption-level and object-instance-level evaluation of hallucinated objects in image descriptions."
+    },
+    {
+      "id": "hallusionbench",
+      "short_name": "HallusionBench",
+      "title": "HallusionBench: An Advanced Diagnostic Suite for Entangled Language Hallucination and Visual Illusion in Large Vision-Language Models",
+      "authors": [
+        "Guan, Tianrui",
+        "Liu, Fuxiao",
+        "Wu, Xiyang",
+        "Xian, Ruiqi",
+        "Li, Zongxia",
+        "Liu, Xiaoyu",
+        "Wang, Xijun",
+        "Chen, Lichang",
+        "Huang, Furong",
+        "Yacoob, Yaser",
+        "Manocha, Dinesh",
+        "Zhou, Tianyi"
+      ],
+      "date": "2023-10-23",
+      "date_type": "arxiv_submitted",
+      "group": "benchmark",
+      "tasks": [
+        "benchmark"
+      ],
+      "summary_zh": "针对图像语境中的语言幻觉与视觉错觉构建评测，补充简单对象存在性测试。",
+      "method_zh": "被多模态扩散幻觉方法用于评估视觉依赖和回答可靠性。",
+      "caveat_zh": "需要保留原始题目分组与判分协议，不能只比较一个汇总准确率。",
+      "arxiv_id": "2310.14566",
+      "paper_url": "https://arxiv.org/abs/2310.14566",
+      "publication_status": "published",
+      "venue": "CVPR 2024",
+      "venue_url": "https://openaccess.thecvf.com/content/CVPR2024/papers/Guan_HallusionBench_An_Advanced_Diagnostic_Suite_for_Entangled_Language_Hallucination_and_CVPR_2024_paper.pdf",
+      "code_url": null,
+      "project_url": null,
+      "code_status": "not_verified",
+      "sources": [
+        "https://arxiv.org/abs/2310.14566",
+        "https://openaccess.thecvf.com/content/CVPR2024/papers/Guan_HallusionBench_An_Advanced_Diagnostic_Suite_for_Entangled_Language_Hallucination_and_CVPR_2024_paper.pdf"
+      ],
+      "checked": "2026-12-10",
+      "summary_en": "A diagnostic benchmark for language hallucination and visual illusion in image-context reasoning."
+    },
+    {
+      "id": "ragtruth",
+      "short_name": "RAGTruth",
+      "title": "RAGTruth: A Hallucination Corpus for Developing Trustworthy Retrieval-Augmented Language Models",
+      "authors": [
+        "Niu, Cheng",
+        "Wu, Yuanhao",
+        "Zhu, Juno",
+        "Xu, Siliang",
+        "Shum, Kashun",
+        "Zhong, Randy",
+        "Song, Juntong",
+        "Zhang, Tong"
+      ],
+      "date": "2023-12-31",
+      "date_type": "arxiv_submitted",
+      "group": "benchmark",
+      "tasks": [
+        "benchmark"
+      ],
+      "summary_zh": "面向检索增强生成建立幻觉语料，支持细粒度幻觉分析。",
+      "method_zh": "为检索证据条件下的回答忠实性及 span 级检测提供参考；OSCAR 使用此类场景。",
+      "caveat_zh": "主要源于常规 RAG 设定；应用到扩散输出时应重新说明生成与标注过程。",
+      "arxiv_id": "2401.00396",
+      "paper_url": "https://arxiv.org/abs/2401.00396",
+      "publication_status": "published",
+      "venue": "ACL 2024",
+      "venue_url": "https://aclanthology.org/2024.acl-long.585/",
+      "code_url": null,
+      "project_url": null,
+      "code_status": "not_verified",
+      "sources": [
+        "https://arxiv.org/abs/2401.00396",
+        "https://aclanthology.org/2024.acl-long.585/"
+      ],
+      "checked": "2026-12-10",
+      "summary_en": "A corpus for analyzing hallucinations, including span-level annotations, in retrieval-augmented generation."
+    },
+    {
+      "id": "truthfulqa",
+      "short_name": "TruthfulQA",
+      "title": "TruthfulQA: Measuring How Models Mimic Human Falsehoods",
+      "authors": [
+        "Lin, Stephanie",
+        "Hilton, Jacob",
+        "Evans, Owain"
+      ],
+      "date": "2021-09-08",
+      "date_type": "arxiv_submitted",
+      "group": "benchmark",
+      "tasks": [
+        "benchmark"
+      ],
+      "summary_zh": "测试语言模型是否会复述常见误解与虚假信念，用于事实可靠性研究。",
+      "method_zh": "TRACESTEER 等工作用于检验事实性提升。",
+      "caveat_zh": "生成式与选择式设置不可混用；并非 token 级幻觉定位基准。",
+      "arxiv_id": "2109.07958",
+      "paper_url": "https://arxiv.org/abs/2109.07958",
+      "publication_status": "published",
+      "venue": "ACL 2022",
+      "venue_url": "https://aclanthology.org/2022.acl-long.229/",
+      "code_url": null,
+      "project_url": null,
+      "code_status": "not_verified",
+      "sources": [
+        "https://arxiv.org/abs/2109.07958",
+        "https://aclanthology.org/2022.acl-long.229/"
+      ],
+      "checked": "2026-12-10",
+      "summary_en": "Evaluates whether language models reproduce common false beliefs; used as a factual-reliability evaluation reference."
+    },
+    {
+      "id": "reasoning-rationalization",
+      "short_name": "Reasoning or Rationalization?",
+      "title": "Reasoning or Rationalization? Probing the Logic of Diffusion Models",
+      "authors": [
+        "Anonymous"
+      ],
+      "date": null,
+      "date_type": "unknown",
+      "group": "text-analysis",
+      "tasks": [
+        "analysis",
+        "faithfulness"
+      ],
+      "summary_en": "Analyzes early verdict commitment, refinement drift, and fabricated justifications for incorrect verdicts in diffusion fact verification.",
+      "summary_zh": "研究扩散事实核验中的提前判定、细化漂移，以及为错误结论编造理由的现象。",
+      "method_zh": "在 LLaDA 和 AVeriTeC 上改变判定揭示时机，并用干预检查解释与事实的一致性。",
+      "caveat_zh": "已核对 OpenReview 收录的匿名稿文本；作者、准确公开日期及最终发表状态未核实，不标为 ACL 接收论文。",
+      "arxiv_id": null,
+      "paper_url": "https://openreview.net/pdf?id=BciL4yYAQJ",
+      "publication_status": "unverified",
+      "venue": null,
+      "venue_url": null,
+      "code_url": null,
+      "project_url": null,
+      "code_status": "not_verified",
+      "sources": [
+        "https://openreview.net/pdf?id=BciL4yYAQJ",
+        "https://openreview.net/pdf/f9f3ba24bbe24cad44239ecbd529b035a13b9f86.pdf"
+      ],
+      "checked": "2026-12-10"
+    }
+  ]
+}
