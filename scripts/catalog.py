@@ -199,7 +199,6 @@ def artifacts(data):
                           for key in GROUPS if key.startswith('text-') == text_only)
     for key, value in {'DATE': data['last_reviewed'], 'CORE_COUNT': len(papers),
                        'TEXT_NAV': navigation(True), 'VISUAL_NAV': navigation(False),
-                       'ABSTRACT_COUNT': sum(bool(p['archive_url']) for p in papers),
                        'TABLES': render_tables(papers)}.items():
         readme = readme.replace('{{' + key + '}}', str(value))
     require(not re.search(r'\{\{[A-Z_]+\}\}', readme), 'Unresolved template marker')

@@ -1,5 +1,7 @@
 # Literature search record
 
+Each paper appears once, under the main task of its diffusion model. Dates show the first arXiv submission when available, the proceedings release for papers listed through a publisher, or the creation of an archived OpenReview submission. The notes summarize the authors’ reported experiments.
+
 ## Review on 2026-12-15
 
 The [catalog](../README.md) grew from 24 to 45 unique records. Each record includes a short explanation of the diffusion experiment or the claim in the archived abstract. There are 37 papers with manuscript or proceedings evidence and eight anonymous submissions with abstract evidence only. Results reflect the available sources on the review date. Indexing delays, renamed papers and restricted manuscripts can leave gaps.
