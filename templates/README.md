@@ -16,7 +16,7 @@ Dates refer to the first arXiv submission, the proceedings release or the creati
 
 ## Contributing
 
-[Suggest a paper](https://github.com/qyy11-com/Dllm-hullucination/issues/new?template=paper.yml) or follow the [contribution guide](CONTRIBUTING.md). To update the list, edit [data/papers.json](data/papers.json) and run the following commands with Python 3.10 or later.
+[Suggest a paper](https://github.com/qyy11-com/Dllm-hallucination/issues/new?template=paper.yml) or follow the [contribution guide](CONTRIBUTING.md). To update the list, edit [data/papers.json](data/papers.json) and run the following commands with Python 3.10 or later.
 
 ```bash
 python scripts/catalog.py

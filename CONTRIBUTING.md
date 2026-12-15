@@ -1,6 +1,6 @@
 # Contributing
 
-A useful suggestion includes a paper link, the diffusion language model involved and the specific hallucination experiment. A section number, table or short description of the evaluation is usually enough to submit an [issue](https://github.com/qyy11-com/Dllm-hullucination/issues/new?template=paper.yml).
+A useful suggestion includes a paper link, the diffusion language model involved and the specific hallucination experiment. A section number, table or short description of the evaluation is usually enough to submit an [issue](https://github.com/qyy11-com/Dllm-hallucination/issues/new?template=paper.yml).
 
 ## Scope and classification
 
