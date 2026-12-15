@@ -1,53 +1,63 @@
 # Contributing
 
-Contributions should help readers find **hallucination research on diffusion language models**. A short, verifiable entry is more useful than a broad list of loosely related papers.
+A useful suggestion includes a paper link, the diffusion language model involved and the specific hallucination experiment. A section number, table or short description of the evaluation is usually enough to submit an [issue](https://github.com/qyy11-com/Dllm-hullucination/issues/new?template=paper.yml).
 
-## Inclusion criteria
+## Scope and classification
 
-A main-list paper must study a diffusion language model or a multimodal diffusion language model and directly investigate factual or grounding hallucinations. Detection, mitigation, unsupported claims, source faithfulness, and fabricated justifications qualify. For a cross-paradigm study, identify the diffusion-model experiment that establishes its relevance.
+Include research that directly analyzes, detects or reduces fabricated facts, unsupported statements or visually ungrounded content using diffusion language or vision-language models. For mixed architectures, classify the diffusion experiment. When the diffusion model scores supplied text, use the verifier category.
 
-Generic model releases, acceleration, general uncertainty estimation without a substantive hallucination study, style/safety steering, and image-only diffusion are out of scope. A visual contrastive decoder for an autoregressive VLM does not become diffusion-language-model research merely because it uses image diffusion as a perturbation.
+Exclude general benchmarks, purely autoregressive models, image-only diffusion, incidental citations of diffusion research and work that measures only generic uncertainty or task accuracy. A source-grounded study should explicitly assess invented content or repair unsupported claims.
 
-General hallucination benchmarks without a diffusion-model research contribution are excluded. A benchmark paper qualifies only when it directly studies hallucinations in diffusion language or vision-language models.
+Give each paper one primary group and use task tags for additional contributions.
 
-## Add or update a paper
+| Group | Main question |
+| --- | --- |
+| `text-detection` | Can the model’s generation trace reveal that its own answer is false? |
+| `text-verification` | Can a diffusion model find unsupported content in text supplied to it? |
+| `text-mitigation` | Can the method prevent or correct a false answer? |
+| `text-analysis` | Which errors occur and when do detectors miss them? |
+| `text-grounding` | Does a summary or description invent claims relative to a document, graph or table? |
+| `visual-detection` | Can the study identify visual errors or measure how they emerge? |
+| `multimodal` | Does choosing or ordering tokens differently improve image grounding? |
+| `visual-states` | Does changing attention or hidden representations reduce visual hallucination? |
+| `visual-repair` | Can the model verify or revise a specific visual claim? |
 
-1. Search `data/papers.json` by title, authors, and versionless arXiv ID. A preprint, its revisions, and its conference version normally share one record. Preserve its stable `id` when the title changes.
-2. Read the abstract and relevant experiment/method sections in a primary source. Use arXiv, official proceedings, OpenReview, or an author-associated project/repository. Search snippets and aggregators can identify leads but cannot establish acceptance or a paper's claims.
-3. Copy a nearby record in `data/papers.json` and update every field. Use concise original annotations. State any important scope limitation, supervision requirement, external evidence, or extra model calls in the notes. Avoid unsupported performance rankings.
-4. Record a source for the paper and any venue claim, and set `checked` to the date of that verification. Update `last_reviewed` after the literature review; do not refresh every record's date if it was not rechecked.
-5. Run the commands below and commit the data together with all regenerated files. Edit README prose in `templates/README.md`, not in the generated README.
+The text detection section automatically links mitigation and analysis papers tagged `detection`. Use this tag for an actual detection experiment.
+
+## Evidence and version history
+
+Prefer the paper, official proceedings or an author-hosted manuscript. Match conference versions and arXiv revisions to the same stable ID. Keep author order and title consistent with the linked version. Preserve anonymous authorship for anonymous submissions.
+
+If an archived author abstract identifies the model class, hallucination task and method, the catalog can list it as `submission` with both its OpenReview forum and a direct link to the record. Explicitly describe the limits of abstract evidence. Titles, reviews or dataset cards alone belong in the [pending list](docs/SEARCH_LOG.md#pending-verification). Check for withdrawals and named public versions before adding an entry.
+
+## Updating the files
+
+1. Search [data/papers.json](data/papers.json) by title, arXiv ID and authors. Copy a similar record or update the existing one.
+2. Check the experiment, write brief original annotations and record the URLs used. Update `checked` for that paper and `last_reviewed` for a new review. Record new search coverage in [the search log](docs/SEARCH_LOG.md).
+3. Run the commands below from the repository root with Python 3.10 or newer. They use only the standard library.
 
 ```bash
 python scripts/catalog.py
 python scripts/catalog.py --check
 ```
 
-Python 3.10 or newer is sufficient; no third-party package is required. CI runs the same consistency check. It checks structure and generated files, not scientific validity or remote link availability.
+Commit the JSON and the four generated files together. Change the English introduction in [templates/README.md](templates/README.md). CI checks record structure, duplicates and generated files. Scientific relevance and source availability need human review.
 
-## Record format
+## Record fields
 
-| Fields | Convention |
+| Fields | Meaning |
 | --- | --- |
-| `id`, `short_name` | Stable lowercase hyphenated ID; readable method name or short title. |
-| `title`, `authors` | Exact paper title and ordered authors; prefer `Family, Given` for BibTeX. Keep anonymous authors anonymous. |
-| `date`, `date_type` | First arXiv submission date with `arxiv_submitted`; otherwise official publication date with `proceedings_published`. Preserve `YYYY-MM` when only a month is available. Use `null` and `unknown` if not verified. Do not infer a date from an arXiv identifier. |
-| `group` | One of `text-detection`, `text-mitigation`, `text-analysis`, `multimodal`. |
-| `tasks` | One or more task tags from `TASKS` in `scripts/catalog.py`; no duplicates. |
-| `summary_en` | One or two sentences for the English README describing the specific hallucination contribution. |
-| `summary_zh`, `method_zh`, `caveat_zh` | Brief Chinese contribution, mechanism, and reading caveat for the companion notes. |
-| `arxiv_id`, `paper_url` | Versionless ID and matching `https://arxiv.org/abs/...`, or `null` plus an official paper URL. |
-| `publication_status` | `preprint`, `accepted`, `published`, or `unverified`. A submission is not an acceptance. |
-| `venue`, `venue_url` | Exact venue/track and supporting URL; `null` when unverified. Identify workshops explicitly. Label an author-reported acceptance when official proceedings are not yet available. |
-| `code_url`, `project_url` | Verified author-associated links, or `null`. Do not guess repository names. |
-| `code_status` | `author_link` when `code_url` is supplied; otherwise `not_verified`. This does not certify reproducibility. |
-| `sources` | Unique primary-source URLs supporting the entry; must include `paper_url` and the source of any accepted/published venue claim. |
-| `checked` | Date on which the entry was checked, in `YYYY-MM-DD`. |
+| `id`, `short_name` | Stable lowercase ID with hyphens and a readable label. |
+| `title`, `authors` | Exact title and ordered names in `Family, Given` form where applicable. |
+| `date`, `date_type` | Use `arxiv_submitted` for the first submission, `proceedings_published` for proceedings or `openreview_created` for a submission record in UTC. Preserve partial dates. Use `null` with `unknown` for unsupported dates. |
+| `group`, `tasks` | One primary group above and one or more tags from `TASKS` in [scripts/catalog.py](scripts/catalog.py). |
+| `summary_en`, `evidence_en` | Main finding or method, followed by the model, task, metric or paper location that establishes relevance. |
+| `summary_zh`, `method_zh`, `caveat_zh` | Contribution, mechanism and limitations for the Chinese reading notes. |
+| `arxiv_id`, `paper_url` | Versionless ID and corresponding abstract URL, or `null` with a publisher or OpenReview link. |
+| `publication_status` | `published`, `accepted`, `preprint`, `submission` or `unverified`. |
+| `venue`, `venue_url` | Confirmed venue and supporting source for accepted or published work. Label author reports and workshops. Otherwise use `null`. |
+| `archive_url` | Individual archived submission record for abstract-only entries. Otherwise use `null`. |
+| `code_url`, `project_url`, `code_status` | Author links or `null`. Use `author_link` when code is linked and `not_verified` otherwise. |
+| `sources`, `checked` | Unique supporting URLs including all paper, venue, archive, project and code links, and the verification date in `YYYY-MM-DD`. |
 
-`references.bib` intentionally cites the linked manuscript and records venue status in a note. It is not a substitute for a publisher's final citation export.
-
-## Unresolved leads and corrections
-
-If a candidate's actual paper cannot be inspected, add it to the pending section of [the search log](docs/SEARCH_LOG.md#pending-verification) with the source and unresolved question. Do not inflate the main count with inaccessible or merely rumored papers.
-
-For corrections, supply the primary source and describe what changed. Recheck author order, titles, venue/track, and code links when replacing a preprint with a later version. Keep the README in English. Do not upload third-party PDFs, scraped abstracts, model weights, or datasets.
+The BibTeX export cites the linked manuscript and records venue status in a note. Use publisher metadata for final proceedings citations.
